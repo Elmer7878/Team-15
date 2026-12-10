@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Window Terminal · Team 15</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+<div class="wide">
+  <div class="pagehead">
+    <div>
+      <div class="kicker">Window Terminal · Canteen Staff</div>
+      <h1>Kitchen display</h1>
+      <div class="meta" id="headMeta">Loading …</div>
+    </div>
+    <div class="actions">
+      <a class="navlink" href="/">Student app</a>
+      <a class="navlink" href="/admin">Dashboard</a>
+      <span class="tag green" id="connTag">LIVE</span>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel side">
+      <div class="ph">Windows</div>
+      <div class="pb"><div class="wsel" id="winList"></div></div>
+    </div>
+    <div>
+      <div class="kpis staff-kpis">
+        <div class="kpi"><span>In queue</span><b id="kQueue">–</b><small>orders to cook</small></div>
+        <div class="kpi"><span>Est. wait</span><b id="kWait">–</b><small>for a new student</small></div>
+        <div class="kpi"><span>Ready now</span><b id="kReady">–</b><small>waiting at the counter</small></div>
+        <div class="kpi"><span>Served today</span><b id="kServed">–</b><small>meals handed over</small></div>
+      </div>
+      <div class="panel">
+        <div class="ph">Incoming orders <span id="tickNote"></span></div>
+        <div class="pb"><div id="incoming"></div></div>
+      </div>
+    </div>
+    <div class="panel side">
+      <div class="ph">Ready for pickup</div>
+      <div class="pb"><div id="readyList"></div></div>
+    </div>
+  </div>
+</div>
+<script src="/assets/common.js"></script>
+<script src="/assets/staff.js"></script>
+</body>
+</html>

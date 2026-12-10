@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manager Dashboard · Team 15</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+<div class="wide">
+  <div class="pagehead">
+    <div>
+      <div class="kicker">Manager Dashboard · Business Analytics</div>
+      <h1>Canteen performance &amp; preparation advice</h1>
+      <div class="meta" id="headMeta">Loading …</div>
+    </div>
+    <div class="actions">
+      <a class="navlink" href="/">Student app</a>
+      <a class="navlink" href="/staff">Window terminal</a>
+      <button class="btn ghost sm" id="btnDemo">Generate demo orders</button>
+      <button class="btn ghost sm" id="btnReset">Reset demo data</button>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span>Orders today</span><b id="kOrders">–</b><small id="kOrdersSub"></small></div>
+    <div class="kpi"><span>Revenue today</span><b id="kRevenue">–</b><small id="kRevSub"></small></div>
+    <div class="kpi"><span>Avg promised wait</span><b id="kWait">–</b><small>order → promised pickup</small></div>
+    <div class="kpi good" id="prepCard"><span>Preparation error</span><b id="kPrep">–</b><small>target ≤ 15% · REQ metric</small></div>
+    <div class="kpi"><span>In the system now</span><b id="kActive">–</b><small>cooking or waiting</small></div>
+  </div>
+  <div class="grid3">
+    <div class="panel"><div class="ph">Orders per 30 minutes · today <span class="small muted">peak 11:30–13:00 · 17:30–19:00</span></div><div class="pb"><canvas id="cTrend" data-h="210"></canvas></div></div>
+    <div class="panel"><div class="ph">Last 7 days</div><div class="pb"><canvas id="cWeek" data-h="210"></canvas></div></div>
+  </div>
+  <div class="grid4">
+    <div class="panel"><div class="ph">Window utilization · today</div><div class="pb table-wrap"><table class="tbl" id="tWindows"></table></div></div>
+    <div class="panel"><div class="ph">Load balance · right now</div><div class="pb"><div class="balance-box"><canvas id="cBalance" data-h="130"></canvas><div class="small" id="balanceText"></div></div></div></div>
+    <div class="panel"><div class="ph">Top dishes · 7 days</div><div class="pb table-wrap"><table class="tbl" id="tDishes"></table></div></div>
+    <div class="panel"><div class="ph" id="adviceTitle">Preparation advice · next slot</div><div class="pb"><div class="table-wrap"><table class="tbl" id="tAdvice"></table></div><div class="small muted" id="adviceNote"></div></div></div>
+  </div>
+</div>
+<script src="/assets/common.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>

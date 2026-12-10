@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Canteen Smart Ordering · Team 15</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+<div class="shell">
+  <div class="phone">
+    <header class="topbar">
+      <div class="row">
+        <div class="brand">Canteen Smart Ordering<small>TEAM 15 · MUST · STUDENT APP</small></div>
+        <div style="text-align:right">
+          <div class="clock" id="clock">--:--:--</div>
+          <span class="pill open" id="statusPill"><i class="dot"></i> <span>OPEN</span></span>
+        </div>
+      </div>
+    </header>
+    <main class="views" id="views">
+      <section class="view active" id="view-queue">
+        <div class="h1">Which window is free?</div>
+        <div class="sub" id="queueSub">Loading the queue …</div>
+        <div class="summary">
+          <div><b id="kQueue">–</b><span>PEOPLE IN QUEUE</span></div>
+          <div><b id="kWait">–</b><span>AVG WAIT</span></div>
+          <div><b id="kFree">–</b><span>FREE WINDOWS</span></div>
+        </div>
+        <div class="section-title">
+          <h2>Windows · shortest wait first</h2>
+          <span><button class="btn ghost sm" id="btnRefresh">Refresh</button></span>
+        </div>
+        <div id="queueList"></div>
+        <div class="small muted" id="queueFoot" style="margin-top:10px;text-align:center"></div>
+      </section>
+      <section class="view" id="view-menu">
+        <div class="h1">Order ahead</div>
+        <div class="sub">Choose your dish, then select a pickup time.</div>
+        <div class="chips" id="chips"></div>
+        <div id="dishList"></div>
+      </section>
+      <section class="view" id="view-orders">
+        <div class="h1">My orders</div>
+        <div class="sub">Track the kitchen in real time.</div>
+        <div id="orderList"></div>
+      </section>
+    </main>
+    <div class="cartbar" id="cartbar">
+      <div class="total"><b id="cartTotal">MOP 0.00</b><span id="cartCount">0 items</span></div>
+      <button class="btn" id="btnCheckout">Checkout</button>
+    </div>
+    <nav class="tabbar">
+      <button class="on" data-view="queue"><span class="ico">▤</span>Queue</button>
+      <button data-view="menu"><span class="ico">▦</span>Menu</button>
+      <button data-view="orders"><span class="ico">◷</span>My orders<span class="badge" id="orderBadge" style="display:none">0</span></button>
+    </nav>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheetCheckout">
+      <div class="head"><b>Confirm your order</b><button class="close" data-close>×</button></div>
+      <div class="body">
+        <div id="cartLines"></div>
+        <div class="section-title"><h2>Pickup time</h2><span id="slotHint">next 30 min</span></div>
+        <div class="slot-grid" id="slotGrid"></div>
+        <div class="small muted" style="margin:10px 0 14px">We cook your meal just before your slot, so it is still hot when you arrive.</div>
+        <div class="section-title"><h2>Your name</h2></div>
+        <input id="customer" placeholder="Your name" style="width:100%;padding:11px 12px;border:1px solid #e4e7ec;border-radius:10px;font-size:13px" />
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px">
+          <span class="small muted">Total</span><b id="checkoutTotal" style="font-size:17px">MOP 0.00</b>
+        </div>
+        <button class="btn block" id="btnPlace">Place order</button>
+      </div>
+    </div>
+    <div class="sheet" id="sheetPay">
+      <div class="head"><b>WeChat Pay</b><button class="close" data-close>×</button></div>
+      <div class="body">
+        <div style="text-align:center;padding:8px 0 4px">
+          <div class="small muted">Amount to pay</div>
+          <div style="font-size:32px;font-weight:800;letter-spacing:-1px" id="payAmount">MOP 0.00</div>
+          <div class="tag green" style="margin-top:8px">Sandbox · no real money</div>
+        </div>
+        <div class="reason" id="paySummary"></div>
+        <button class="btn block ok" id="btnPay" style="margin-top:16px">Pay now</button>
+        <button class="btn block ghost" data-close style="margin-top:8px">Pay later</button>
+        <div class="small muted" style="margin-top:12px;text-align:center">An unpaid order is cancelled automatically after 10 minutes.</div>
+      </div>
+    </div>
+    <div class="sheet" id="sheetOrder">
+      <div class="head"><b>Order status</b><button class="close" data-close>×</button></div>
+      <div class="body" id="orderDetail"></div>
+    </div>
+  </div>
+</div>
+<script src="/assets/common.js"></script>
+<script src="/assets/student.js"></script>
+</body>
+</html>
